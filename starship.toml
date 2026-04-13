@@ -1,0 +1,98 @@
+# =========================
+# Starship (Gruvbox, 2-line)
+# =========================
+add_newline = false
+
+# Top line = status bar; bottom line = prompt arrow
+format = """
+[╭─](fg:#928374) $username on $hostname in $directory$git_branch$git_status$docker_context$kubernetes$python$cmd_duration$battery$time
+[╰─](fg:#928374) $character
+"""
+
+# --- user/host ---
+[username]
+show_always = true
+style_user = "bold fg:#d79921"   # Gruvbox yellow
+style_root = "bold fg:#fb4934"
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+style = "bold fg:#8ec07c"        # Gruvbox green
+format = "[$hostname]($style)"
+
+# --- directory ---
+[directory]
+style = "bold fg:#83a598"        # Gruvbox blue
+format = "[$path]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+# --- git ---
+[git_branch]
+symbol = " "                     # Nerd Font git-branch
+style = "bold fg:#b8bb26"         # Gruvbox green
+format = " on [$symbol$branch]($style)"
+
+[git_status]
+style = "fg:#fb4934"              # Gruvbox red
+format = " [$all_status$ahead_behind]($style)"
+
+# --- docker ---
+[docker_context]
+symbol = " "                     # Nerd Font Docker whale
+style = "bold fg:#458588"         # Gruvbox aqua
+format = " via [$symbol$context]($style)"
+only_with_files = true            # show only in repos/projects with docker files
+detect_files = [
+  "Dockerfile", "dockerfile",
+  "docker-compose.yml", "docker-compose.yaml",
+  "compose.yml", "compose.yaml"
+]
+disabled = false
+
+# --- kubernetes ---
+[kubernetes]
+symbol = "󱃾 "                     # Nerd Font Kubernetes (fallback: use ☸ if this doesn't render)
+style = "bold fg:#458588"         # Gruvbox aqua
+# Shows when a Kubernetes context is active; namespace shown if available.
+format = " on [$symbol$context(::$namespace)]($style)"
+disabled = false
+
+# --- python (venv/version) ---
+[python]
+symbol = " "
+style = "bold fg:#d3869b"
+format = " [$symbol($virtualenv )$version]($style)"
+pyenv_version_name = true
+python_binary = ["python", "python3", "python2"]
+
+# --- command duration ---
+[cmd_duration]
+min_time = 200
+style = "bold fg:#fabd2f"         # bright yellow
+format = " took [$duration]($style)"
+
+# --- battery ---
+[battery]
+disabled = false
+format = "[$symbol $percentage](fg:#ebdbb2)"
+full_symbol = "🔋"
+charging_symbol = "🔌"
+discharging_symbol = "🔋"
+unknown_symbol = "🔋"
+[[battery.display]]
+threshold = 101
+style = "fg:#ebdbb2"
+
+# --- time ---
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:#ebdbb2"
+format = "  [⏰ $time]($style)"    # Nerd Font clock (replace with ⏰ if you prefer emoji)
+
+# --- prompt character ---
+[character]
+success_symbol = "[❯](bold fg:#b8bb26)"  # Gruvbox green
+error_symbol   = "[❯](bold fg:#fb4934)"  # Gruvbox red
