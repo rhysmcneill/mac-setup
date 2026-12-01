@@ -33,6 +33,7 @@ FORMULAE=(
   zsh-syntax-highlighting
   zsh-autosuggestions
   lazygit
+  ssmctl
 )
 
 echo ""
